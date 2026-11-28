@@ -118,8 +118,15 @@ $('wrap').addEventListener('wheel', e => {
 }, {passive: false})
 
 // A border is drawn at its point: along its own line when it has one, otherwise across the line between the two
-// spaces' anchors.
+// spaces' anchors. One with a path (a link between two spaces) is drawn as that path.
 function borderPath(b) {
+  if (b.path) {
+    // A link from one space to another: the path, with an arrowhead at its end.
+    const [[px, py], [x, y]] = b.path.slice(-2)
+    const d = Math.hypot(x - px, y - py) || 1, ux = (x - px) / d * 24, uy = (y - py) / d * 24
+    const head = `M${n(x - ux - uy * 0.6)} ${n(y - uy + ux * 0.6)}L${n(x)} ${n(y)}L${n(x - ux + uy * 0.6)} ${n(y - uy - ux * 0.6)}`
+    return 'M' + b.path.map(([x, y]) => `${n(x)} ${n(y)}`).join('L') + head
+  }
   let ux, uy
   if (b.line) {
     const [[ax, ay], [bx, by]] = b.line
@@ -203,6 +210,9 @@ function draw() {
         path.setAttribute('stroke', l.color)
         path.setAttribute('stroke-width', '8')
         path.setAttribute('stroke-linecap', 'round')
+        path.setAttribute('stroke-linejoin', 'round')
+        path.setAttribute('fill', 'none')
+        if (b.path) path.setAttribute('stroke-width', '5')
         overlay.append(path)
       }
     }

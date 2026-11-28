@@ -27,6 +27,9 @@ export interface TerrainBorder {
   /** The border's own line, when it is not square to the line between the spaces' anchors (e.g. a point-to-point
    * map's position): its mark is drawn along it. */
   line?: [Point, Point]
+  /** Drawn as this path instead of a mark across a border, ending in an arrowhead: for a "border" that links two
+   * spaces rather than separating them (e.g. a line of sight from a position's side into an area). */
+  path?: Point[]
 }
 
 /** The terrain: the keys of each layer, spaces' ids or borders' keys. */
