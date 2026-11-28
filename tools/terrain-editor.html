@@ -117,12 +117,21 @@ $('wrap').addEventListener('wheel', e => {
   setZoom(zoom * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX, e.clientY)
 }, {passive: false})
 
-// A border is drawn across the line between the two spaces' anchors, at the border's middle.
+// A border is drawn at its point: along its own line when it has one, otherwise across the line between the two
+// spaces' anchors.
 function borderPath(b) {
-  const [ax, ay] = spaces[b.a] ?? b.at, [bx, by] = spaces[b.b] ?? b.at
-  const d = Math.hypot(bx - ax, by - ay) || 1
-  const half = Math.min(d * 0.29, 60)
-  const ux = -(by - ay) / d * half, uy = (bx - ax) / d * half
+  let ux, uy
+  if (b.line) {
+    const [[ax, ay], [bx, by]] = b.line
+    const d = Math.hypot(bx - ax, by - ay) || 1
+    const half = Math.min(d * 0.29, 60)
+    ux = (bx - ax) / d * half; uy = (by - ay) / d * half
+  } else {
+    const [ax, ay] = spaces[b.a] ?? b.at, [bx, by] = spaces[b.b] ?? b.at
+    const d = Math.hypot(bx - ax, by - ay) || 1
+    const half = Math.min(d * 0.29, 60)
+    ux = -(by - ay) / d * half; uy = (bx - ax) / d * half
+  }
   const [x, y] = b.at
   return `M${n(x - ux)} ${n(y - uy)}L${n(x + ux)} ${n(y + uy)}`
 }

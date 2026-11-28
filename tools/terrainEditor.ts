@@ -24,6 +24,9 @@ export interface TerrainBorder {
   a: string
   b: string
   at: Point
+  /** The border's own line, when it is not square to the line between the spaces' anchors (e.g. a point-to-point
+   * map's position): its mark is drawn along it. */
+  line?: [Point, Point]
 }
 
 /** The terrain: the keys of each layer, spaces' ids or borders' keys. */
