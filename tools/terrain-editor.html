@@ -21,6 +21,9 @@
   #overlay, #marks, #cursor { pointer-events: none; }
   /* The module's own overlays and pieces layers stay out of the way. */
   #wrap #terrain-overlay, #wrap #pieces { display: none; }
+  /* The module styles its spaces in its own CSS, which is not loaded here: unstyled, an SVG shape fills black over
+     the map. Keep them clickable (transparent, not none) and faintly outlined. */
+  #wrap #spaces > * { fill: transparent; stroke: #000; stroke-opacity: 0.35; stroke-width: 1.5; }
 </style>
 <div id="bar">
   <span id="layers"></span>
