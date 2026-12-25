@@ -14,6 +14,7 @@ Shared toolchain, typings and helpers for writing Rally the Troops modules in Ty
 | `@rzymek/rally-the-troops-module/testing` | `stubFramework()`, `offered()`, `gotoRecorder()`, `frameworkNameClashes()`, for vitest; `playRandomGames()`, for scripts |
 | `@rzymek/rally-the-troops-module/map` | `importAreas()`, `readMapSvg()` and polygon geometry, for map build scripts |
 | `@rzymek/rally-the-troops-module/tools` | `serveTerrainEditor()`, for a module's terrain editor |
+| `@rzymek/rally-the-troops-module/vassal` | `readVassalModule()`, what a VASSAL module has: grids, zones, pieces, set-ups; also the `rtt-vassal` command |
 | `@rzymek/rally-the-troops-module/tsconfig.json` | Base for `extends` |
 | `node_modules/@rzymek/rally-the-troops-module/oxlint.base.json` | Base for `extends` in `.oxlintrc.json` |
 | `node_modules/@rzymek/rally-the-troops-module/client/*.html` | Page partials, for `<load src="..."/>` |
@@ -115,6 +116,31 @@ middle points. Pass a DOMParser, e.g. `new DOMParser()` from `@xmldom/xmldom`.
 
 `readMapSvg(svgText)` reads a module's map.svg without a DOM: the viewBox size, each space's anchor (`data-anchor`,
 or a hex `<use>`'s translate) and the hex outline.
+
+## VASSAL modules
+
+A game's VASSAL module (`.vmod`) often has what you would otherwise measure, draw or type: the hex grid, area polygons,
+the spaces of a point-to-point map, both sides of every counter, and set-ups. `rtt-vassal` reads it:
+
+```sh
+pnpm exec rtt-vassal resources/game.vmod                      # boards, grids, zones, regions, set-ups
+pnpm exec rtt-vassal resources/game.vmod --pieces             # the pieces and their images
+pnpm exec rtt-vassal resources/game.vmod --save "Scenario 1"  # a set-up: each piece's place, position and image
+pnpm exec rtt-vassal resources/game.vmod --areas "Main Map" --zones "^Area" --scale 0.5 --image public/images/map.jpg
+```
+
+`--areas` writes a board's zones to `resources/map-areas.svg`, for `importAreas()`: corners that neighbours share are
+snapped together (`--snap`). It doesn't overwrite one that exists without `--force`. `--json` prints the pieces with
+their layers and markers. Take images and charts out with `unzip`.
+
+From a script, `readVassalModule(file)` gives the same as data, `readSave(name)` a set-up, `locate(module, save, piece)`
+where a piece is, and `hexAt(board, point)` the hex there. Things to know:
+
+- A piece's name for a place is the zone's, the hex's or the nearest region's. On a hex border it is the nearest hex,
+  where VASSAL may say its neighbour. Sideways grids (pointy-topped hexes) are read, but their hexes are not named, nor
+  are places on a map window laid out from several boards.
+- Traits that come from a prototype are not read, only the prototype's name; `traits` has all others as VASSAL wrote them.
+- Where the module and the printed game disagree, the printed game is right.
 
 ## Terrain editor
 
