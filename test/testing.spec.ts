@@ -1,5 +1,8 @@
+import {mkdtempSync, writeFileSync} from "node:fs"
+import {tmpdir} from "node:os"
+import {join} from "node:path"
 import {afterEach, expect, it, vi} from "vitest"
-import {stubFramework} from "../testing/index.ts"
+import {frameworkNameClashes, stubFramework} from "../testing/index.ts"
 
 declare function set_add(set: unknown[], item: unknown): void
 declare function goto(name: string): void
@@ -36,4 +39,15 @@ it("clears the undo stack before rolling a die", async () => {
   expect(rollDie()).toBe(6)
   expect(rollDie(10)).toBe(10)
   expect(clear).toHaveBeenCalledTimes(2)
+})
+
+it("finds top-level rules names that would replace the framework's", () => {
+  const dir = mkdtempSync(join(tmpdir(), "rules-"))
+  writeFileSync(join(dir, "a.ts"), "export function resume() {}\nexport let G = {}\nconst fine = 1\n")
+  writeFileSync(join(dir, "a.spec.ts"), "function finish() {}\n")
+  expect(frameworkNameClashes(dir)).toEqual(["a.ts: resume"])
+})
+
+it("the library's own rules helpers clash with nothing in the framework", () => {
+  expect(frameworkNameClashes(new URL("../rules/", import.meta.url).pathname)).toEqual([])
 })

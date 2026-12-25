@@ -34,7 +34,6 @@
     "./oxlint.json": "./oxlint.base.json",
     "./map": "./dist/map/index.js",
     "./rulebook": "./dist/rulebook/index.js",
-    "./tools": "./dist/tools/index.js",
     "./vassal": "./dist/vassal/index.js"
   },
   "bin": {
@@ -42,7 +41,7 @@
     "rtt-vassal": "./dist/vassal/cli.js"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp plugins/framework.js dist/plugins/ && cp rules/framework.d.ts dist/rules/ && cp client/globals.d.ts dist/client/ && cp tools/terrain-editor.html dist/tools/",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp plugins/framework.js dist/plugins/ && cp rules/framework.d.ts dist/rules/ && cp client/globals.d.ts dist/client/",
     "prepack": "npm run build",
     "check:types": "tsc",
     "test": "vitest run"

@@ -13,7 +13,6 @@ Shared toolchain, typings and helpers for writing Rally the Troops modules in Ty
 | `@rzymek/rally-the-troops-module/rulebook` | `buildRulebook()`, PDF rules to an HTML page; also the `rtt-rulebook` command |
 | `@rzymek/rally-the-troops-module/testing` | `stubFramework()`, `offered()`, `gotoRecorder()`, `frameworkNameClashes()`, for vitest; `playRandomGames()`, for scripts |
 | `@rzymek/rally-the-troops-module/map` | `importAreas()`, `readMapSvg()` and polygon geometry, for map build scripts |
-| `@rzymek/rally-the-troops-module/tools` | `serveTerrainEditor()`, for a module's terrain editor |
 | `@rzymek/rally-the-troops-module/vassal` | `readVassalModule()`, what a VASSAL module has: grids, zones, pieces, set-ups; also the `rtt-vassal` command |
 | `@rzymek/rally-the-troops-module/tsconfig.json` | Base for `extends` |
 | `node_modules/@rzymek/rally-the-troops-module/oxlint.base.json` | Base for `extends` in `.oxlintrc.json` |
@@ -141,13 +140,6 @@ where a piece is, and `hexAt(board, point)` the hex there. Things to know:
   are places on a map window laid out from several boards.
 - Traits that come from a prototype are not read, only the prototype's name; `traits` has all others as VASSAL wrote them.
 - Where the module and the printed game disagree, the printed game is right.
-
-## Terrain editor
-
-`serveTerrainEditor({root, layers, borders, regenerate, ...})` (`/tools`, Node) serves a page over the map where
-terrain is marked by clicking: `"space"` layers (hexes or areas) and `"border"` layers (hexsides or area borders).
-The terrain is kept in a JSON file (a list of keys per layer); Submit checks the changes against the map, saves them
-and runs the `regenerate` scripts. The module template's `tools/terrain-editor.ts` sets it up.
 
 ## Menu links
 
