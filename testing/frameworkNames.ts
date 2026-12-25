@@ -2,10 +2,10 @@ import {readdirSync, readFileSync} from "node:fs"
 import {join} from "node:path"
 
 /** The names the framework expects the module to declare at the top level of rules.js. */
-export const LINKED_NAMES: readonly string[] = ["G", "L", "R", "V", "P", "ROLES", "SCENARIOS", "on_setup", "on_view", "on_query", "on_assert", "on_static_view"]
+const LINKED_NAMES: readonly string[] = ["G", "L", "R", "V", "P", "ROLES", "SCENARIOS", "on_setup", "on_view", "on_query", "on_assert", "on_static_view"]
 
 /** What framework.js declares at the top level of rules.js. */
-export function frameworkNames(): Set<string> {
+function frameworkNames(): Set<string> {
   const source = readFileSync(new URL("../plugins/framework.js", import.meta.url), "utf8")
   return new Set([...source.matchAll(/^(?:async )?function ([A-Za-z_$][\w$]*)|^(?:var|let|const) ([A-Za-z_$][\w$]*)/gm)]
     .map(m => m[1] ?? m[2]))

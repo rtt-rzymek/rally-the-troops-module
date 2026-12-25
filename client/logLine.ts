@@ -1,5 +1,5 @@
-// The client's side of the log markup written by the rules' `ref()` (see rules/ref.ts): rules.js and the client
-// can't share runtime code, so this is the client's own copy of the patterns.
+// The client's side of the log markup written by the rules' `ref()` (see rules/ref.ts):
+// {<kind>:<id>:<name>} references, and *bold* text.
 
 const REF_PATTERN = /\{([a-z][a-z0-9_-]*):([^:{}]+):([^{}]*)\}/g
 const BOLD_PATTERN = /\*([^*]+)\*/g

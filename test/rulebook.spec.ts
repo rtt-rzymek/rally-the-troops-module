@@ -3,7 +3,9 @@ import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node
 import {tmpdir} from "node:os"
 import {join} from "node:path"
 import {afterAll, beforeAll, describe, expect, it} from "vitest"
-import {buildRulebook, parsePdfXml, renderRulebookHtml} from "../rulebook/index.ts"
+import {renderRulebookHtml} from "../rulebook/html.ts"
+import {buildRulebook} from "../rulebook/index.ts"
+import {parsePdfXml} from "../rulebook/parse.ts"
 
 const XML = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">

@@ -15,9 +15,10 @@
  * Concave shapes may need manual cleanup of partially hidden lines.
  */
 
+import type {Point} from "../map/svgPath.ts"
 import {brightness} from "./oklab.ts"
 
-export type Point = [x: number, y: number]
+export type {Point}
 
 /** A shape extruded down from its top face, which is drawn at the given points. */
 export interface PrismShape {

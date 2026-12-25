@@ -7,6 +7,9 @@ import {frameworkNameClashes, stubFramework} from "../testing/index.ts"
 declare function set_add(set: unknown[], item: unknown): void
 declare function goto(name: string): void
 declare function random(range: number): number
+declare function shuffle(list: unknown[]): void
+declare function shuffle_bigint(list: unknown[]): void
+declare function script(text: string): string
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -30,6 +33,19 @@ it("spies on control flow and honours overrides", () => {
 it("refuses to roll dice unless told what they say", () => {
   stubFramework()
   expect(() => random(6)).toThrow(/random/)
+})
+
+it("shuffles for real, with the test's random", () => {
+  stubFramework({random: () => 0})
+  const list = [1, 2, 3], other = [1, 2, 3]
+  shuffle(list)
+  shuffle_bigint(other)
+  expect(list).toEqual([2, 3, 1])
+  expect(other).toEqual([2, 3, 1])
+  expect(script("log('x')")).toBe("log('x')")
+  stubFramework()
+  expect(() => shuffle([1, 2])).toThrow(/random/)
+  expect(() => shuffle_bigint([1, 2])).toThrow(/random/)
 })
 
 it("clears the undo stack before rolling a die", async () => {

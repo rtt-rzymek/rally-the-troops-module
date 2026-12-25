@@ -1,6 +1,7 @@
 import {DOMParser} from "@xmldom/xmldom"
 import {describe, expect, it} from "vitest"
-import {importAreas, parseTransform, readMapSvg} from "../map/index.ts"
+import {importAreas, readMapSvg} from "../map/index.ts"
+import {parseTransform} from "../map/transform.ts"
 
 const SVG = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 100 50">
   <g inkscape:label="background"><rect id="bg" width="100" height="50"/></g>

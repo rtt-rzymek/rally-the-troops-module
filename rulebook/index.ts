@@ -5,9 +5,6 @@ import {basename, extname, join} from "node:path"
 import {renderRulebookHtml, type RulebookHtmlOptions} from "./html.ts"
 import {parsePdfXml} from "./parse.ts"
 
-export {defaultFontFamily, renderRulebookHtml, type RulebookHtmlOptions} from "./html.ts"
-export {parsePdfXml, type PdfDocument, type PdfFont, type PdfPage, type PdfText} from "./parse.ts"
-
 export interface RulebookOptions {
   /** The PDF to convert. */
   pdf: string

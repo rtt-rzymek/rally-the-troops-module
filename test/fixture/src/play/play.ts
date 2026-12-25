@@ -1,3 +1,3 @@
-import {isEmpty} from "../../../../client/index.ts"
+import {escapeHtml} from "../../../../client/index.ts"
 
-console.log("fixture client", isEmpty([]))
+console.log("fixture client", escapeHtml("<ok>"))

@@ -1,5 +1,7 @@
 import {describe, expect, it} from "vitest"
-import {anchorOf, contains, parsePath, polygonDistance} from "../map/index.ts"
+import {polygonDistance} from "../map/geometry.ts"
+import {anchorOf, contains} from "../map/index.ts"
+import {parsePath} from "../map/svgPath.ts"
 
 describe("map helpers", () => {
   it("parses relative and absolute path data, exponents included, into closed polygons", () => {

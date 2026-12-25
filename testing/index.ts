@@ -8,6 +8,7 @@ const PURE_HELPERS = [
   "map_clear", "map_has", "map_get", "map_set", "map_delete", "map_get_set", "map_for_each",
   "array_delete", "array_delete_item", "array_insert", "array_delete_pair", "array_insert_pair",
   "object_copy", "object_diff", "object_group_by", "map_group_by",
+  "script", "shuffle", "shuffle_bigint",
 ] as const
 
 const SPIED = [
@@ -16,20 +17,24 @@ const SPIED = [
   "push_undo", "pop_undo", "clear_undo",
 ] as const
 
+const RANDOM_FROM_TEST = "random = n => globalThis.random(n); random_bigint = n => globalThis.random_bigint(n)"
+
 // These only work on their arguments, so tests get the real implementation, not a copy that can drift.
+// The shuffles also roll: they are pointed at the test's global `random` and `random_bigint`, looked up on each call.
 function loadPureHelpers(): Record<string, unknown> {
   const framework = readFileSync(new URL("../plugins/framework.js", import.meta.url), "utf-8")
   return new Function(
     "exports",
-    `var ROLES = [], P = {};\n${framework}\nreturn {${PURE_HELPERS.join(",")}}`,
+    `var ROLES = [], P = {};\n${framework}\n${RANDOM_FROM_TEST}\nreturn {${PURE_HELPERS.join(",")}}`,
   )({})
 }
 
 /**
  * Installs the framework's globals for a test, as `vi.stubGlobal`:
- * - the set, map, array and object helpers are the real ones,
+ * - the set, map, array and object helpers, `script` and the shuffles are the real ones,
  * - the control flow, prompt and undo functions are spies,
- * - `random` throws, since a test must decide what the dice say.
+ * - `random` throws, since a test must decide what the dice say; `shuffle` draws from it,
+ * - `random_bigint`, and so `shuffle_bigint`, goes to `random` unless overridden itself.
  *
  * Pass `overrides` for anything a test needs to control or inspect, e.g. `{goto, random: () => 3}`.
  */
@@ -39,9 +44,10 @@ export function stubFramework(overrides: Record<string, unknown> = {}) {
   for (const name of SPIED)
     vi.stubGlobal(name, vi.fn())
   vi.stubGlobal("random", () => {
-    throw new Error("stubFramework: pass a `random` override to roll dice")
+    throw new Error("stubFramework: pass a `random` override to roll dice or shuffle")
   })
+  vi.stubGlobal("random_bigint", (range: number) => (globalThis as unknown as {random(range: number): number}).random(range))
   for (const [name, value] of Object.entries(overrides))
     vi.stubGlobal(name, value)
 }
-export {frameworkNameClashes, frameworkNames, LINKED_NAMES} from "./frameworkNames.ts"
+export {frameworkNameClashes} from "./frameworkNames.ts"

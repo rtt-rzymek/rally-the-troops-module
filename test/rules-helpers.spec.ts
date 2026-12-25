@@ -1,5 +1,6 @@
 import {describe, expect, it} from "vitest"
-import {afterEachAction, createOffsetHexGrid, HEX_FORMATS, normalizeOptions, pathTo, plainText, reachable, ref, REF_PATTERN} from "../rules/index.ts"
+import {afterEachAction, createOffsetHexGrid, HEX_FORMATS, normalizeOptions, pathTo, reachable, ref} from "../rules/index.ts"
+import {parseLogLine, plainText} from "../client/index.ts"
 import type {StateDefinition} from "../rules/index.ts"
 
 describe("normalizeOptions", () => {
@@ -27,10 +28,10 @@ describe("afterEachAction", () => {
 })
 
 describe("log references", () => {
-  it("writes {kind:id:name}, which plainText turns back into the name", () => {
+  it("writes {kind:id:name}, which the client reads back as the name", () => {
     const text = `${ref("p", 3, "1st {Guards}")} attacks ${ref("s", "0412", "Hill 12")} *hard*`
     expect(text).toBe("{p:3:1st Guards} attacks {s:0412:Hill 12} *hard*")
-    expect([...text.matchAll(REF_PATTERN)].map(m => [m[1], m[2], m[3]])).toEqual([["p", "3", "1st Guards"], ["s", "0412", "Hill 12"]])
+    expect(parseLogLine(text).parts.filter(part => "kind" in part)).toEqual([{kind: "p", id: "3", name: "1st Guards"}, {kind: "s", id: "0412", name: "Hill 12"}])
     expect(plainText(text)).toBe("1st Guards attacks Hill 12 hard")
   })
 })

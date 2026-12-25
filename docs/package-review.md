@@ -4,6 +4,8 @@
 
 This describes everything `@rzymek/rally-the-troops-module` 0.6.0 gives a module developer, so you can decide what stays, what goes and what moves. It is written from the source, not from the README, and points out where the two differ. Two things changed since the first version of this review: 0.5.5 added the VASSAL import, and 0.6.0 removed the terrain editor.
 
+**Status, 25 December 2026:** the suggestions were carried out as 0.7.0, see "What 0.7.0 did" at the end. The rest of this document describes 0.6.0, as it was reviewed.
+
 Each part ends with a **Usage** note. The numbers count the packages in `modules/` that import something: 23 in all, which is 22 games plus the module template. `pieklo-src` is left out, because it is an older checkout of lew-morski. They were all counted again on 25 December 2026, after two games were added and three out-of-date checkouts were updated.
 
 If you only want the conclusions, read the last two chapters: "Problems found" and "Suggested decisions".
@@ -436,7 +438,7 @@ The price is that a fix to the editor now has to be copied to each game that wan
 
 ## Problems found
 
-These came up while reading the code. None is fixed yet.
+These came up while reading the code. 0.7.0 fixes 1, 2, 4 and 5, and part of 6. Problem 3 stays as it is.
 
 1. **`stubFramework` leaves out `shuffle`.** Also `shuffle_bigint`, `random_bigint` and `script`. Rules that shuffle fail in tests unless the spec supplies its own. Guns-of-gettysburg wrote a helper for this, and band-of-brothers, ironwood, marengo, illusions-of-glory and pursuit-of-glory pass one in their specs.
 2. **`on_prompt` and `on_reply` can't be assigned directly.** The types say they can, but nothing declares them, so a plain assignment throws. Six modules work around it. Adding both to the `var` lines in `head.html` should fix it: `client.js` only checks whether they are functions.
@@ -470,7 +472,7 @@ This is the cheapest simplification: about 100 lines and 15 exports, with one ga
 
 It is 600 lines that no game uses yet, so it doesn't pass the usage test. I would keep it for another reason: VASSAL's file formats are the same for every game, so there is nothing to adjust per game, and nine projects have already written parts of it. Look again after the next two or three games. If they only use the command, its functions can become internal, as with `/rulebook`.
 
-### Decide: /pieces
+### Decided: /pieces stays
 
 451 lines for one game. Either move it to marengo, or keep it because block games are likely to come again. If it goes, `createSvgPieceAt` and `sortCabinetOrder` go with it.
 
@@ -505,3 +507,20 @@ The first step, removing the terrain editor, is done.
 3. Move lew-morski's helpers back when that game is next upgraded.
 4. Decide on `/pieces`.
 5. Shorten the README. It currently mixes reference, tutorial and release instructions. The tutorial part is now better covered by the template.
+
+## What 0.7.0 did
+
+- **Fixed problem 1:** `stubFramework` has the framework's real `script`, `shuffle` and `shuffle_bigint`. The shuffles draw from the test's `random`, and so does `random_bigint` unless overridden.
+- **Fixed problem 2:** `head.html` declares `on_prompt` and `on_reply`, and also `on_init_log` and `on_pie`, which had the same problem. The modules' workarounds still work.
+- **Fixed problem 4:** the sources of `testing/` are no longer published.
+- **Fixed problem 5:** a test compares `framework.js` with the server's, in `$RTT_DIR` or in `../server`. It is skipped where there is no server, as in the publish workflow.
+- **Fixed part of problem 6:** `/map` and `/pieces` share `Point`, and the client uses the `/map` transform parser, so `createHexCenterLocator` handles chains, `scale` and `rotate`. The two `parsePath` and the XML reader stay: `/pieces` is a port of the server's `cabinet.js`, and the reader avoids a dependency.
+- **Trimmed** the unused exports. `/rulebook` keeps `buildRulebook()`, the only way to set `fontFamily` and `css`; the parser and the renderer behind it are internal.
+- **Moved lew-morski's helpers** into that game. It works with both 0.5.0 and 0.7.0.
+- **Shortened the README** to a reference. The tutorial part is left to the template.
+- **Decided: `/pieces` stays** in this package, with `createSvgPieceAt` and `sortCabinetOrder`.
+
+Still open:
+
+- Problem 3, `on_static_view`: `framework.js` must stay the same as the server's, so it is not changed here.
+- `pieklo-src`, the old checkout of lew-morski, still imports the moved helpers. It asks for `^0.1.0`, so it isn't affected.
