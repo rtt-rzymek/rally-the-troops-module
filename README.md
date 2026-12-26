@@ -2,7 +2,7 @@
 
 Shared toolchain, typings and helpers for writing [Rally the Troops](https://rally-the-troops.com) modules in TypeScript.
 
-To start a module, copy the [module template](https://github.com/rzymek/rtt-module-template): it is a runnable
+To start a module, copy the [module template](https://github.com/rtt-rzymek/rtt-module-template): it is a runnable
 game built on this package, and its README covers the set-up, the file layout and the commands. This page is the
 reference. The doc comments in the types have the details of each function.
 

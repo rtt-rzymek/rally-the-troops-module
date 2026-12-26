@@ -4,7 +4,7 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rzymek/rally-the-troops-module.git"
+    "url": "git+https://github.com/rtt-rzymek/rally-the-troops-module.git"
   },
   "packageManager": "pnpm@12.4.1",
   "publishConfig": {
