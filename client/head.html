@@ -9,6 +9,14 @@
     /* aside.html: a line or two about the turn, set by the game in on_update; hidden while empty. */
     #turn_info { white-space: pre-line; padding: 4px 8px; }
     #turn_info:empty { display: none; }
+    /* Each side, its player (shortened when too long) and its stat on one line, not two as in client.css. Only in #roles:
+       games have their own .role elements. :where() adds no specificity, so a game's own rules still win. */
+    :where(#roles) .role { grid-template-columns: auto 1fr auto; }
+    :where(#roles) .role_name, :where(#roles) .role_stat { padding-bottom: 3px; }
+    :where(#roles) .role_user { grid-row: 1; grid-column: 2; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :where(#roles) .role_stat { grid-column: 3; }
+    :where(#roles) .role_stat:empty { display: none; }
+    :where(#roles) .role_info { grid-row: 2; grid-column: 1 / -1; }
     /* createLogRenderer: names in the log, and what they name while hovered. */
     #log .ref { text-decoration: underline dotted; cursor: pointer; }
     .log-focus { outline: 3px solid gold; filter: drop-shadow(0 0 4px gold); }

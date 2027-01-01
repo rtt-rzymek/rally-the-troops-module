@@ -72,7 +72,8 @@ your rally-the-troops server directory.
 
 Of the page partials, `head.html` declares the hooks a game assigns (`on_init`, `on_update`, `on_log`, and the optional
 `on_prompt`, `on_reply`, `on_init_log` and `on_pie`), so assign them bare: `on_prompt = ...`. `aside.html` has a
-`#turn_info` div for a line or two about the turn, hidden while empty.
+`#turn_info` div for a line or two about the turn, hidden while empty. `head.html` also puts each side, its player and its stat
+on one line in the side bar (`client.css` takes two).
 
 ### Log references
 
